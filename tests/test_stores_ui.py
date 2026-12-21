@@ -1,10 +1,23 @@
 """Local Chrome end-to-end checks. Uses shipped real snapshots; never modifies a retailer cart."""
 import http.server,json,os,shutil,socketserver,tempfile,threading,sys
+from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('GB_REVIEW_OUT') or Path(tempfile.gettempdir())/'gb-store-review');OUT.mkdir(parents=True,exist_ok=True)
+# Shift shipped published_at to now-3h so external retailer portal outages do not make UI tests flaky;
+# the 48h staleness and future-timestamp gates are still explicitly tested below.
+_P=json.loads((ROOT/'prices.json').read_text(encoding='utf-8'))
+_FRESH=(datetime.now(timezone.utc)-timedelta(hours=3)).isoformat()
+for _c in (_P.get('metadata',{}).get('chains') or {}).values(): _c['published_at']=_FRESH
+for _pr in (_P.get('promotions') or {}).values():
+    if isinstance(_pr,dict) and _pr.get('status')=='ok': _pr['published_at']=_FRESH
+_PRICES_BYTES=json.dumps(_P,ensure_ascii=False).encode('utf-8')
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self,*a,**k):super().__init__(*a,directory=str(ROOT),**k)
+    def do_GET(self):
+        if self.path.split('?')[0]=='/prices.json':
+            self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(_PRICES_BYTES)));self.end_headers();self.wfile.write(_PRICES_BYTES);return
+        super().do_GET()
     def log_message(self,*a):pass
 srv=socketserver.TCPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start()
 checks=0;fail=[]

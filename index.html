@@ -2995,22 +2995,39 @@ let state = {
       const parseDate=v=>v && /(Z|[+-]\d\d:\d\d)$/.test(v) ? Date.parse(v) : NaN; // explicit offsets required; never guess summer/winter time
       return (promos.offers || []).filter(p=>parseDate(p.start_time)<=now && parseDate(p.end_time)>=now);
     }
-    function formatDealEnglish(p, key) {
+    function formatDealEnglish(p, key, basketCodes = null) {
       const desc = String(p.description || '').trim();
-      const matchedItems = (p.items || []).map(i => {
-        const ingEntry = Object.entries(state.livePrices?.ingredients || {}).find(([, e]) => e && e[key] && String(e[key].item_code) === String(i.item_code));
-        return { raw: i, enName: ingEntry ? ingEntry[0] : null, heName: ingEntry ? ingEntry[1][key]?.nameHe : null };
+      const posNum = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; };
+      const fmtPrice = n => (Math.round(n * 100) % 100 === 0 ? String(Math.round(n)) : n.toFixed(2));
+      const allMatchedItems = (p.items || []).map(i => {
+        const code = String(i.item_code || '');
+        const ingEntry = Object.entries(state.livePrices?.ingredients || {}).find(([, e]) => e && e[key] && String(e[key].item_code) === code);
+        return { raw: i, code, inBasket: !!(basketCodes && basketCodes.has(code)), enName: ingEntry ? ingEntry[0] : null, heName: ingEntry ? ingEntry[1][key]?.nameHe : null };
       }).filter(x => x.heName || x.enName);
+      const basketHits = allMatchedItems.filter(x => x.inBasket);
+      const matchedItems = basketHits.length ? basketHits : allMatchedItems;
       const primaryItem = matchedItems[0]?.enName || '';
       const cleanNameRaw = primaryItem ? primaryItem.replace(/\s*\([^)]*\)/g, '').trim() : '';
       const cleanName = cleanNameRaw ? cleanNameRaw.charAt(0).toUpperCase() + cleanNameRaw.slice(1) : '';
 
       let headline = '';
       let badge = '';
-      const multiMatch = desc.match(/(\d+)\s*ב\s*[-]?\s*(\d+(?:\.\d+)?)/);
+      const minQtyNum = posNum(p.min_qty);
+      const discPriceNum = posNum(p.discounted_price);
+      const rawRate = posNum(p.discount_rate);
+      const discRateNum = rawRate != null ? (rawRate > 100 ? rawRate / 100 : rawRate) : null;
+      const minPurchNum = posNum(p.min_purchase_amount);
+
+      const multiMatch = desc.match(/(?:^|[\s.])(?:ב\s*)?(\d+)\s*(?:[-–]\s*|(?:(יח['׳]?|יחידות|ק["״']?ג|קג|אריזות|מארזים|בקבוקים)\s+))?ב\s*[-–]?\s*(\d+(?:\.\d+)?)/);
+      const multiQty = multiMatch ? posNum(multiMatch[1]) : null;
+      const multiPrice = multiMatch ? posNum(multiMatch[3]) : null;
+      const isValidMulti = !!(multiQty && multiQty > 1 && multiQty <= 20 && multiPrice);
       const minSpendGift = desc.match(/(\d+(?:\.\d+)?)\s*ש["']?ח?\s*ומעלה[\s\-–]*.*מתנה/);
       const couponShekel = desc.match(/(\d+(?:\.\d+)?)\s*ש(?:["']?ח)?\s*[-–]?\s*קופון/);
-      const pctMatch = desc.match(/(\d+(?:\.\d+)?)\s*%/);
+      const pctMatch = desc.match(/(?:הנחה\s*(?:של\s*)?(\d+(?:\.\d+)?)\s*%|(\d+(?:\.\d+)?)\s*%\s*(?:הנחה|off\b))/i);
+      const pctFromDesc = pctMatch ? posNum(pctMatch[1] || pctMatch[2]) : null;
+      const singleBePrice = desc.match(/(?:^|\s)ב\s*[-–]\s*(\d+(?:\.\d+)?)(?:\s*ש["']?ח)?(\s*לק["״']?ג)?/);
+      const leadingPrice = desc.match(/^(\d+\.\d{2})\s+\S/);
       const hasCoupon = !!(p.is_coupon || /קופון/.test(desc));
       const isClub = !!(p.club_id && !String(p.club_id).trim().startsWith('0'));
       const isGift = /מתנה/.test(desc) || (p.items || []).some(i => i.is_gift_item);
@@ -3024,21 +3041,37 @@ let state = {
       } else if (hasCoupon) {
         badge = 'Coupon';
         headline = `Coupon discount${cleanName ? ' on ' + cleanName : ''}`;
-      } else if (multiMatch) {
-        badge = `${multiMatch[1]} for ₪${multiMatch[2]}`;
-        headline = cleanName ? `${multiMatch[1]} for ₪${multiMatch[2]} — ${cleanName}` : `${multiMatch[1]} for ₪${multiMatch[2]} multi-buy`;
-      } else if (p.min_qty && p.discounted_price) {
-        const qtyN = Math.round(Number(p.min_qty) * 10) / 10;
-        const unit = qtyN === 1 ? '' : `${qtyN} for `;
-        badge = qtyN > 1 ? `${qtyN} for ₪${p.discounted_price}` : `₪${p.discounted_price}`;
-        headline = cleanName ? `${unit}₪${p.discounted_price} — ${cleanName}` : `${unit}₪${p.discounted_price} deal`;
-      } else if (p.discounted_price) {
-        badge = `₪${p.discounted_price}`;
-        headline = cleanName ? `₪${p.discounted_price} — ${cleanName}` : `Special price: ₪${p.discounted_price}`;
-      } else if (pctMatch || p.discount_rate) {
-        const pct = pctMatch ? pctMatch[1] : p.discount_rate;
-        badge = `${pct}% off`;
-        headline = cleanName ? `${pct}% off ${cleanName}` : `${pct}% discount`;
+      } else if (isValidMulti) {
+        const qtyN = Math.round(multiQty * 10) / 10;
+        const unitToken = multiMatch[2] || '';
+        const unitLabel = /ק["״']?ג|קג/.test(unitToken) ? ' kg' : '';
+        const priceStr = fmtPrice(multiPrice);
+        badge = `${qtyN}${unitLabel} for ₪${priceStr}`;
+        headline = cleanName ? `${badge} — ${cleanName}` : `${badge} multi-buy`;
+      } else if (minQtyNum && discPriceNum) {
+        const qtyN = Math.round(minQtyNum * 10) / 10;
+        const priceStr = fmtPrice(discPriceNum);
+        const unit = qtyN <= 1 ? '' : `${qtyN} for `;
+        badge = qtyN > 1 ? `${qtyN} for ₪${priceStr}` : `₪${priceStr}`;
+        headline = cleanName ? `${unit}₪${priceStr} — ${cleanName}` : `${unit}₪${priceStr} deal`;
+      } else if (discPriceNum) {
+        const priceStr = fmtPrice(discPriceNum);
+        badge = `₪${priceStr}`;
+        headline = cleanName ? `₪${priceStr} — ${cleanName}` : `Special price: ₪${priceStr}`;
+      } else if (pctFromDesc || discRateNum) {
+        const pct = pctFromDesc || discRateNum;
+        const pctStr = Math.round(pct * 10) / 10;
+        badge = `${pctStr}% off`;
+        headline = cleanName ? `${pctStr}% off ${cleanName}` : `${pctStr}% discount`;
+      } else if (singleBePrice && posNum(singleBePrice[1])) {
+        const priceStr = fmtPrice(Number(singleBePrice[1]));
+        const perKg = singleBePrice[2] ? '/kg' : '';
+        badge = `₪${priceStr}${perKg}`;
+        headline = cleanName ? `₪${priceStr}${perKg} — ${cleanName}` : `Special price: ₪${priceStr}${perKg}`;
+      } else if (leadingPrice && posNum(leadingPrice[1])) {
+        const priceStr = fmtPrice(Number(leadingPrice[1]));
+        badge = `₪${priceStr}`;
+        headline = cleanName ? `₪${priceStr} — ${cleanName}` : `Special price: ₪${priceStr}`;
       } else if (isGift) {
         badge = 'Gift offer';
         headline = cleanName ? `Gift offer with ${cleanName}` : 'Promotional gift offer';
@@ -3049,8 +3082,8 @@ let state = {
 
       const tags = [];
       if (isClub) tags.push('Club card');
-      if (p.min_purchase_amount) tags.push(`Min spend ₪${p.min_purchase_amount}`);
-      if (p.min_qty && Number(p.min_qty) > 1 && !multiMatch) tags.push(`Buy ${p.min_qty}+`);
+      if (minPurchNum) tags.push(`Min spend ₪${fmtPrice(minPurchNum)}`);
+      if (minQtyNum && minQtyNum > 1 && !isValidMulti) tags.push(`Buy ${Math.round(minQtyNum * 10) / 10}+`);
       let expiry = '';
       if (p.end_time) {
         const d = new Date(p.end_time);
@@ -3066,10 +3099,11 @@ let state = {
       const title=document.createElement('h3');title.className='text-sm sm:text-base font-bold text-slate-900';title.innerHTML=`Deals at <bdi dir="auto">${escapeHtml(store?.nameHe || 'selected store')}</bdi>`;
       const learn=document.createElement('details');learn.className='gb-learn';
       const lsum=document.createElement('summary');lsum.textContent='About deals';
-      const lbody=document.createElement('p');lbody.className='text-xs text-slate-600 mt-1 max-w-xl leading-relaxed';lbody.textContent='Published offers are informational only and never auto-deducted from your total. Club, coupon, minimum-quantity, or minimum-spend rules may apply — confirm the final price at checkout.';
+      const lbody=document.createElement('p');lbody.className='text-xs text-slate-600 mt-1 max-w-xl leading-relaxed';lbody.textContent='Published offers are informational only and not automatically deducted from your total. Club, coupon, minimum-quantity, or minimum-spend rules may apply — confirm the final price at checkout.';
       learn.append(lsum,lbody);
       hdr.append(title,learn);
-      box.replaceChildren(hdr);
+      const disclaimer=document.createElement('p');disclaimer.className='text-[11px] text-slate-600';disclaimer.textContent='Published offers, not automatically deducted from your basket total.';
+      box.replaceChildren(hdr,disclaimer);
 
       const codes=new Set(Object.values(getAggregatedGroceryList()).filter(i=>!i.isPantry).map(i=>i.matchedData?.item_code).filter(Boolean).map(String));
       const offers=activeStoreOffers(key).filter(p=>(p.items || []).some(i=>codes.has(String(i.item_code))));
@@ -3084,7 +3118,7 @@ let state = {
 
       const list=document.createElement('div');list.className='grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start';box.appendChild(list);
       for(const p of offers) {
-        const fmt = formatDealEnglish(p, key);
+        const fmt = formatDealEnglish(p, key, codes);
         const el=document.createElement('details');el.className='rounded-2xl bg-white p-3.5 shadow-sm min-w-0';
         const summary=document.createElement('summary');summary.className='cursor-pointer list-none space-y-1.5';
         const topRow=document.createElement('div');topRow.className='flex items-start justify-between gap-2';
@@ -3103,13 +3137,13 @@ let state = {
           p.start_time && p.end_time ? `Valid: ${p.start_time} to ${p.end_time}` : null,
           p.club_id ? `Club / eligibility: ${p.club_id}` : null,
           p.is_coupon ? 'Coupon required' : null,
-          p.min_qty ? `Minimum quantity: ${p.min_qty}` : null,
-          p.min_items_offered ? `Minimum offered items: ${p.min_items_offered}` : null,
-          p.offer_group_item_count ? `Products in full offer group: ${p.offer_group_item_count}` : null,
+          Number(p.min_qty) > 0 ? `Minimum quantity: ${p.min_qty}` : null,
+          Number(p.min_items_offered) > 0 ? `Minimum offered items: ${p.min_items_offered}` : null,
+          Number(p.offer_group_item_count) > 0 ? `Products in full offer group: ${p.offer_group_item_count}` : null,
           p.allow_multiple_discounts===false ? 'Cannot combine discounts' : null,
-          p.min_purchase_amount ? `Minimum spend: ₪${p.min_purchase_amount}` : null,
-          p.discounted_price ? `Published offer price: ₪${p.discounted_price}` : null,
-          p.discount_rate ? `Published discount rate: ${p.discount_rate}` : null,
+          Number(p.min_purchase_amount) > 0 ? `Minimum spend: ₪${p.min_purchase_amount}` : null,
+          Number(p.discounted_price) > 0 ? `Published offer price: ₪${p.discounted_price}` : null,
+          Number(p.discount_rate) > 0 ? `Published discount rate: ${p.discount_rate}` : null,
           p.remarks,
           p.additional_restrictions,
           state.livePrices?.promotions?.[key]?.source_file ? `Source: ${state.livePrices.promotions[key].source_file}` : null
@@ -3118,7 +3152,7 @@ let state = {
         for(const i of p.items || []) if(codes.has(String(i.item_code))) {
           const row=document.createElement('p');const product=Object.values(state.livePrices.ingredients).map(e=>e[key]).find(e=>e && String(e.item_code)===String(i.item_code));
           row.className='text-[11px] bg-slate-50 rounded-lg px-2 py-1';
-          row.textContent=`${product?.nameHe || 'Product'} (${i.item_code})${i.discounted_price?' · ₪'+i.discounted_price:''}${i.min_qty?' · min '+i.min_qty:''}${i.max_qty?' · max '+i.max_qty:''}${i.is_gift_item?' · gift':''}`;
+          row.textContent=`${product?.nameHe || 'Product'} (${i.item_code})${Number(i.discounted_price)>0?' · ₪'+i.discounted_price:''}${Number(i.min_qty)>0?' · min '+i.min_qty:''}${Number(i.max_qty)>0?' · max '+i.max_qty:''}${i.is_gift_item?' · gift':''}`;
           body.appendChild(row);
         }
         el.appendChild(body);list.appendChild(el);

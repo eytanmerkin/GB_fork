@@ -8,13 +8,26 @@
 Loads the REAL package (index.html + prices.json) in headless Chrome. Needs: pip install playwright; Chrome.
 Run: python tests/test_pricing_regression.py [path-to-chrome]"""
 import http.server, json, os, shutil, socketserver, sys, threading
+from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = sys.argv[1] if len(sys.argv) > 1 else shutil.which("google-chrome") or shutil.which("chromium")
 
+# Shift shipped published_at to now-3h so external retailer outages do not make pricing regression tests date-dependent.
+with open(os.path.join(ROOT, "prices.json"), encoding="utf-8") as _f:
+    _P = json.load(_f)
+_FRESH = (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
+for _c in (_P.get("metadata", {}).get("chains") or {}).values():
+    _c["published_at"] = _FRESH
+_PRICES_BYTES = json.dumps(_P, ensure_ascii=False).encode("utf-8")
+
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
+    def do_GET(s):
+        if s.path.split("?")[0] == "/prices.json":
+            s.send_response(200); s.send_header("Content-Type", "application/json"); s.send_header("Content-Length", str(len(_PRICES_BYTES))); s.end_headers(); s.wfile.write(_PRICES_BYTES); return
+        super().do_GET()
     def log_message(s, *a): pass
 
 srv = socketserver.TCPServer(("127.0.0.1", 0), H)

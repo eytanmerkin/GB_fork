@@ -313,6 +313,56 @@ try:
         check("WhatsApp export shows user-entered separately and empty swap search preserves noMealBanner",
               misc["hasUserEntered"] and misc["bannerStillThere"], misc)
 
+        # 13. formatDealEnglish handles fat %, "0.00" discount_rate, Hebrew multi-buy units, leading/single prices, and basket priority
+        deals = pg.evaluate("""() => {
+            const key = 'shufersal::413';
+            const ingEntries = Object.entries(state.livePrices?.ingredients || {}).filter(([, e]) => e && e[key] && e[key].item_code);
+            const [ingA, objA] = ingEntries[0];
+            const [ingB, objB] = ingEntries[1];
+            const codeA = String(objA[key].item_code);
+            const codeB = String(objB[key].item_code);
+
+            const fatAlmond = formatDealEnglish({ description: '39.90 חמאת שקדים100% 350 גרם-ישיר', items: [] }, key);
+            const fatCheese = formatDealEnglish({ description: '22.90 בולגרית של פעם 5%-21%שומן -250ישיר', items: [] }, key);
+            const fatFeta = formatDealEnglish({ description: 'פטאקי 16% מחלבת רמת הגולן 250 ג ב-17.9', items: [] }, key);
+            const zeroRate = formatDealEnglish({ description: 'רסק עגבניות יכין 100גרם', discount_rate: '0.00', items: [] }, key);
+            const realPct = formatDealEnglish({ description: '20% הנחה על כל הפסטות', items: [] }, key);
+            const bpsRate = formatDealEnglish({ description: 'מבצע מיוחד', discount_rate: '1500', items: [] }, key);
+            const multiUnits = formatDealEnglish({ description: "פסטה/אטריות 4 יח' ב-12.50 ש\\"ח", min_qty: '4', discounted_price: '12.5', discount_rate: '0.00', items: [] }, key);
+            const multiKg = formatDealEnglish({ description: 'שניצל עוף טרי 3 ק"ג ב-110 ש"ח', min_qty: '3', discounted_price: '110', discount_rate: '0.00', items: [] }, key);
+            const perKg = formatDealEnglish({ description: 'פילה סלמון טרי ארוז ב-89.90 ש"ח לק"ג', discount_rate: '0.00', items: [] }, key);
+            const basketPick = formatDealEnglish(
+                { description: '2ב20 מבצע', items: [{ item_code: codeA }, { item_code: codeB }] },
+                key,
+                new Set([codeB])
+            );
+            const cleanB = ingB.replace(/\\s*\\([^)]*\\)/g, '').trim();
+            return {
+                fatAlmondBadge: fatAlmond.badge,
+                fatCheeseBadge: fatCheese.badge,
+                fatFetaBadge: fatFeta.badge,
+                zeroRateBadge: zeroRate.badge,
+                realPctBadge: realPct.badge,
+                bpsRateBadge: bpsRate.badge,
+                multiUnitsBadge: multiUnits.badge,
+                multiKgBadge: multiKg.badge,
+                perKgBadge: perKg.badge,
+                basketPickMatchesB: basketPick.headline.toLowerCase().includes(cleanB.toLowerCase())
+            };
+        }""")
+        check("formatDealEnglish never misreads fat % or '0.00' rate as discounts and prioritizes basket items",
+              deals["fatAlmondBadge"] == "₪39.90"
+              and deals["fatCheeseBadge"] == "₪22.90"
+              and deals["fatFetaBadge"] == "₪17.90"
+              and deals["zeroRateBadge"] == "Offer"
+              and deals["realPctBadge"] == "20% off"
+              and deals["bpsRateBadge"] == "15% off"
+              and deals["multiUnitsBadge"] == "4 for ₪12.50"
+              and deals["multiKgBadge"] == "3 kg for ₪110"
+              and deals["perKgBadge"] == "₪89.90/kg"
+              and deals["basketPickMatchesB"],
+              deals)
+
         check("zero JavaScript page errors across all audit regression tests", not errs, errs)
         b.close()
 finally:
