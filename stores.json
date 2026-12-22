@@ -14,7 +14,7 @@
     "shefa-birkat-hashem::023",
     "super-yuda::241"
   ],
-  "checked_at": "2026-12-21T15:51:36.241676+00:00",
+  "checked_at": "2026-12-22T06:54:59.637864+00:00",
   "stores": {
     "shufersal::756": {
       "key": "shufersal::756",
@@ -4680,10 +4680,10 @@
       "store_id": "766",
       "name": "יש חסד שדרות",
       "address": "19 אריאל שרון",
-      "city": "אריאל",
-      "city_en": "Ari'el",
-      "lat": 32.10451,
-      "lon": 35.1876,
+      "city": "שדרות",
+      "city_en": "Sederot",
+      "lat": 31.5284,
+      "lon": 34.59429,
       "kind": "physical",
       "directory_source": "https://prices.shufersal.co.il",
       "city_code": null
@@ -15176,10 +15176,10 @@
       "store_id": "023",
       "name": "רמלה נאות שמיר",
       "address": "unknown",
-      "city": "רמלה",
-      "city_en": "Ramla",
-      "lat": 31.92776,
-      "lon": 34.8668,
+      "city": "שמיר",
+      "city_en": "Shamir",
+      "lat": 33.16671,
+      "lon": 35.65996,
       "kind": "physical",
       "directory_source": "https://shuk-hayir.binaprojects.com/Main.aspx",
       "city_code": "0"
@@ -18360,7 +18360,7 @@
       "name": "Carrefour Israel",
       "nameHe": "קרפור",
       "status": "unavailable",
-      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/scripts/sync_stores.py', '--directory-worker', 'carrefour', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/data/directories/carrefour.json']' timed out after 75 seconds",
+      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/GB_fork/GB_fork/scripts/sync_stores.py', '--directory-worker', 'carrefour', '/home/runner/work/GB_fork/GB_fork/data/directories/carrefour.json']' timed out after 75 seconds",
       "source": "https://prices.carrefour.co.il"
     },
     "hatzi-hinam": {
@@ -18493,21 +18493,21 @@
       "name": "Victory",
       "nameHe": "ויקטורי",
       "status": "unavailable",
-      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/scripts/sync_stores.py', '--directory-worker', 'victory', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/data/directories/victory.json']' timed out after 75 seconds",
+      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/GB_fork/GB_fork/scripts/sync_stores.py', '--directory-worker', 'victory', '/home/runner/work/GB_fork/GB_fork/data/directories/victory.json']' timed out after 75 seconds",
       "source": "https://laibcatalog.co.il/victory/index.html"
     },
     "mahsanei-hashuk": {
       "name": "Mahsanei HaShuk",
       "nameHe": "מחסני השוק",
       "status": "unavailable",
-      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/scripts/sync_stores.py', '--directory-worker', 'mahsanei-hashuk', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/data/directories/mahsanei-hashuk.json']' timed out after 75 seconds",
+      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/GB_fork/GB_fork/scripts/sync_stores.py', '--directory-worker', 'mahsanei-hashuk', '/home/runner/work/GB_fork/GB_fork/data/directories/mahsanei-hashuk.json']' timed out after 75 seconds",
       "source": "https://laibcatalog.co.il/mshuk/index.html"
     },
     "het-cohen": {
       "name": "Het Cohen",
       "nameHe": "ח. כהן",
       "status": "unavailable",
-      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/scripts/sync_stores.py', '--directory-worker', 'het-cohen', '/home/runner/work/Grocery-Blueprint/Grocery-Blueprint/data/directories/het-cohen.json']' timed out after 75 seconds",
+      "reason": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/GB_fork/GB_fork/scripts/sync_stores.py', '--directory-worker', 'het-cohen', '/home/runner/work/GB_fork/GB_fork/data/directories/het-cohen.json']' timed out after 75 seconds",
       "source": "https://laibcatalog.co.il/hcohen/index.html"
     }
   }
