@@ -14,7 +14,7 @@
     "shefa-birkat-hashem::023",
     "super-yuda::241"
   ],
-  "checked_at": "2026-12-23T06:15:09.088765+00:00",
+  "checked_at": "2026-12-23T11:04:54.772482+00:00",
   "stores": {
     "shufersal::756": {
       "key": "shufersal::756",
@@ -18406,65 +18406,70 @@
       "name": "Rami Levy",
       "nameHe": "רמי לוי",
       "status": "unavailable",
-      "reason": "f.stores]})\n                                     ^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/__init__.py\", line 103, in get_stores\n    ref = adapter.latest(FileType.STORES)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/base.py\", line 104, in latest\n    raise FileNotFound(\nisraeli_prices.exceptions.FileNotFound: rami-levy: no Stores file\n",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "tiv-taam": {
       "name": "Tiv Taam",
       "nameHe": "טיב טעם",
-      "status": "ok",
+      "status": "unavailable",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "yochananof": {
       "name": "Yochananof",
       "nameHe": "יוחננוף",
-      "status": "ok",
+      "status": "unavailable",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "osher-ad": {
       "name": "Osher Ad",
       "nameHe": "אושר עד",
       "status": "unavailable",
-      "reason": "sf.stores]})\n                                     ^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/__init__.py\", line 103, in get_stores\n    ref = adapter.latest(FileType.STORES)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/base.py\", line 104, in latest\n    raise FileNotFound(\nisraeli_prices.exceptions.FileNotFound: osher-ad: no Stores file\n",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "keshet-teamim": {
       "name": "Keshet Teamim",
       "nameHe": "קשת טעמים",
-      "status": "ok",
+      "status": "unavailable",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "politzer": {
       "name": "Politzer",
       "nameHe": "פוליצר",
       "status": "unavailable",
-      "reason": "sf.stores]})\n                                     ^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/__init__.py\", line 103, in get_stores\n    ref = adapter.latest(FileType.STORES)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/base.py\", line 104, in latest\n    raise FileNotFound(\nisraeli_prices.exceptions.FileNotFound: politzer: no Stores file\n",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "stop-market": {
       "name": "Stop Market",
       "nameHe": "סטופ מרקט",
       "status": "unavailable",
-      "reason": "ows = self._list_dir(self._folder, search=search)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/cerberus.py\", line 86, in _list_dir\n    self._login()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/cerberus.py\", line 76, in _login\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: cerberus: login rejected for user 'Stop_Market'\n",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "fresh-market": {
       "name": "Fresh Market",
       "nameHe": "פרש מרקט",
-      "status": "ok",
+      "status": "unavailable",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "salach-dabach": {
       "name": "Salach Dabach",
       "nameHe": "סאלח דבאח",
-      "status": "ok",
+      "status": "unavailable",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "super-yuda": {
       "name": "Super Yuda",
       "nameHe": "סופר יודה",
       "status": "unavailable",
-      "reason": "   rows = self._list_dir(self._folder, search=search)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/cerberus.py\", line 86, in _list_dir\n    self._login()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/cerberus.py\", line 76, in _login\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: cerberus: login rejected for user 'yuda_ho'\n",
+      "reason": "n/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: [Errno -3] Temporary failure in name resolution\n",
       "source": "https://url.publishedprices.co.il/login"
     },
     "super-bareket": {
